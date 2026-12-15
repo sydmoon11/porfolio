@@ -17,7 +17,7 @@ img { max-width: 100%; }
 .hero { grid-template-columns: minmax(0, 1fr) !important; }
 @media (min-width: 700px) and (max-width: 860px) { .hero .cta { gap: 8px; } .hero .cta .btn { padding: 10px 13px; font-size: .86rem; } }
 @media (min-width: 700px) {
-  .hero > div { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); grid-template-areas: "eb addr" "name cta" "lede cta"; column-gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .hero > div { display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); grid-template-areas: "eb addr" "name cta" "lede cta"; column-gap: clamp(32px, 5vw, 64px); align-items: start; }
   .hero > div > .eyebrow { grid-area: eb; margin: 0; align-self: center; }
   .hero > div > h1 { grid-area: name; margin: 14px 0 18px; white-space: nowrap; font-size: clamp(2rem, 4.6vw, 4.4rem); }
   .hero > div > .lede { grid-area: lede; margin: 0; }
@@ -32,6 +32,27 @@ h1, .hero > div > h1, #view-page h2 { font-size: 48px !important; }
 .hero .lede, .hero > div > .lede { font-size: 18px !important; }
 .case-sec p, .case-sec li, .contrib li, .timeline li, .c-body p, .c-body li, .body p, .body li, .ri-intro, .skills dd, .exp-side dd, .skills-x, .edu p, .edu-cw-row span:not(b), .role, .role-sub, .case-role span:not(.when), .c-proj, nav ul a, .btn, .hero .cta .btn, .hero > div > .cta .btn, .hero-addr code { font-size: 16px !important; }
 
+
+main { padding-bottom: 72px; }
+/* dates flush with the right edge, under the toggle */
+.proj > summary .tog, .proj.static .ps .tog { width: 1rem; text-align: right; }
+.proj > summary:not(.case-sum) .role-row, .proj.static .ps .role-row, .case-sum .case-role { margin-right: calc(-1rem - 24px); }
+
+/* phones */
+@media (max-width: 780px) {
+  /* one consistent order for every entry: title, subtitle, location, then date */
+  span:has(> .role-row) { display: flex; flex-direction: column; }
+  span:has(> .role-row) > .role-row { display: contents; }
+  span:has(> .role-row) .role { order: 1; margin-top: 6px; }
+  span:has(> .role-row) > .role-sub { order: 2; }
+  span:has(> .role-row) .when { order: 3; margin-top: 4px; }
+  /* skills right after education, before work experience */
+  .exp-page > .exp-side { order: -1; margin-bottom: 8px; }
+}
+@media (max-width: 699px) {
+  .hero .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hero .cta .btn { justify-content: center; }
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -156,13 +177,13 @@ h2 { font: 900 clamp(2rem, 5vw, 3rem)/1 var(--display); font-stretch: 72%; text-
 .tag { font: 400 .72rem/1 var(--mono); padding: 5px 8px; background: var(--accent-soft); color: var(--ink); }
 .body { padding: 0 0 28px; }
 .body > div { min-width: 0; }
-.body ul { margin: 0; padding-left: 1.1em; max-width: 64ch; }
+.body ul { margin: 0; padding-left: 1.1em; max-width: none; }
 .body li + li { margin-top: 6px; }
 
 /* about + experience */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .two > * { min-width: 0; }
-.about p { max-width: 70ch; margin: 0 0 14px; }
+.about p { max-width: none; margin: 0 0 14px; }
 .skills { display: grid; gap: 14px; margin-top: 22px; }
 .skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .skills dt { font: 500 .74rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
@@ -177,7 +198,6 @@ h2 { font: 900 clamp(2rem, 5vw, 3rem)/1 var(--display); font-stretch: 72%; text-
 .addr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 400 1rem/1.4 var(--mono); }
 .addr code { user-select: all; overflow-wrap: anywhere; }
 .copy { font: 500 .74rem/1 var(--mono); padding: 7px 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
-footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 .74rem/1.5 var(--mono); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
 @media (max-width: 780px) {
   .hero, .two, .contact { grid-template-columns: 1fr; }
@@ -232,7 +252,7 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
 .case .case-sec { padding: 0; border-top: 0; }
 .case-sec + .case-sec { margin-top: 36px; }
 .case h4 { font: 500 .74rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.case-sec p { margin: 0; max-width: 64ch; font-size: 1rem; line-height: 1.7; }
+.case-sec p { margin: 0; max-width: none; font-size: 1rem; line-height: 1.7; }
 .case-side { align-self: start; background: var(--panel); border: 1px solid var(--line); padding: 22px; }
 .case-side h4 { border-bottom-color: color-mix(in srgb, var(--line) 70%, var(--ink)); }
 .contrib + .contrib { margin-top: 20px; }
@@ -275,7 +295,7 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
 .site-link { margin-top: 18px; }
 .case-col .case-side { align-self: auto; }
 .case-link { margin-top: 14px; width: 100%; justify-content: center; }
-.findings { margin: 16px 0 0; padding-left: 1.1em; max-width: 64ch; }
+.findings { margin: 16px 0 0; padding-left: 1.1em; max-width: none; }
 .findings li { line-height: 1.65; }
 .findings li + li { margin-top: 10px; }
 .findings b { font-weight: 600; }
@@ -311,8 +331,8 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
 .c-body { padding: 0 0 22px; }
 .c-body h5 { font: 500 .68rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
 .c-body h5:first-child { margin-top: 2px; }
-.c-body p { margin: 0; max-width: 64ch; font-size: .96rem; line-height: 1.65; }
-.c-body ul { margin: 0; padding-left: 1.1em; font-size: .96rem; line-height: 1.6; max-width: 64ch; }
+.c-body p { margin: 0; max-width: none; font-size: .96rem; line-height: 1.65; }
+.c-body ul { margin: 0; padding-left: 1.1em; font-size: .96rem; line-height: 1.6; max-width: none; }
 .c-body ul.timeline { padding: 0 0 0 22px; margin: 4px 0 0 9px; font-size: .96rem; }
 .c-body .timeline li + li { margin-top: 0; }
 .c-body li + li { margin-top: 4px; }
@@ -357,7 +377,7 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
 .exp-side .skills div { grid-template-columns: 1fr; gap: 4px; }
 .exp-side .skills dd { font-size: .95rem; line-height: 1.5; }
 @media (max-width: 780px) { .exp-side { padding-top: 0; } .edu-when { text-align: left; } }
-.ri-intro { margin: 0 0 18px; max-width: 64ch; }
+.ri-intro { margin: 0 0 18px; max-width: none; }
 .ri-course + .ri-course { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
 .ri-course h5 { font: 800 1.02rem/1.3 var(--display); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .sub-when { font: 400 .78rem/1.4 var(--mono); color: var(--muted); }
@@ -964,7 +984,7 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
         <p>Bachelor of Science in Robotics Engineering</p>
       </div>
       <div class="edu-when">Expected May 2027<span>Worcester, MA</span></div>
-      <div class="edu-cw-row"><b>Relevant Coursework</b><span>Object-Oriented Programming</span><span>Embedded Systems</span><span>Control Systems</span><span>AI in Robotics</span></div>
+      <div class="edu-cw-row"><b>Relevant Coursework</b><span>Object-Oriented Programming</span><span>Embedded Systems</span><span>Controls</span><span>Robot Navigation</span><span>AI in Robotics</span></div>
     </div>
     <div class="two exp-page">
       <div>
@@ -1089,10 +1109,10 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
       <div class="exp-side">
         <div class="eyebrow" style="margin-top:0">Technical Skills</div>
         <dl class="skills" style="margin:12px 0 0">
-          <div><dt>Robotics &amp; Controls</dt><dd>Kinematics, Proportional Control, Sensor Fusion, Actuator Selection, Power Transmission</dd></div>
-          <div><dt>Embedded Systems</dt><dd>MSP430, Microcontrollers, IR/Ultrasonic/IMU Sensor Integration, Hardware–Software Integration</dd></div>
-          <div><dt>Programming &amp; Languages</dt><dd>C/C++, Python, MATLAB, Java</dd></div>
-          <div><dt>Tools &amp; Software</dt><dd>ROS 2, Linux, Git, GitHub, VS Code, Simulink, SolidWorks, Onshape, ANSYS</dd></div>
+          <div><dt>Robotics &amp; Controls</dt><dd>Kinematics, Proportional Control, Sensor Fusion, SLAM, Localization (AMCL), Path Planning</dd></div>
+          <div><dt>Embedded Systems</dt><dd>MSP430 Microcontrollers, IR/Ultrasonic/IMU/LiDAR Sensors, Hardware–Software Integration</dd></div>
+          <div><dt>Programming Languages</dt><dd>C/C++, Python, MATLAB, Java</dd></div>
+          <div><dt>Tools &amp; Software</dt><dd>ROS 2, OpenCV, Gazebo, RViz, Linux, GitHub, Simulink, SolidWorks, Onshape</dd></div>
         </dl>
         <div class="eyebrow" style="margin-top:56px">Soft Skills</div>
         <dl class="skills" style="margin:12px 0 0">
@@ -1105,7 +1125,6 @@ footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 
  </div>
 
 
-  <footer><span>© 2026 Sydney Miller</span><span>Worcester, MA</span></footer>
 </main>
 
 <script>
