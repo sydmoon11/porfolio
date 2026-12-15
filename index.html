@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney Miller | Robotics Engineer</title>
+<meta name="claude:search" content="A robotics engineering portfolio website with a home page, project case studies, work experience, extracurriculars, skills, and contact details. Visitors open dropdowns to read about each project and role.">
+<meta name="description" content="Sydney Miller, Robotics Engineering student at WPI (May 2027): autonomous and embedded robotic systems, computer vision, navigation, and controls. Projects, experience, and resume.">
+<meta property="og:title" content="Sydney Miller | Robotics Engineer">
+<meta property="og:description" content="Sydney Miller, Robotics Engineering student at WPI (May 2027): autonomous and embedded robotic systems, computer vision, navigation, and controls. Projects, experience, and resume.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233d362d'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23f7f6f0'%3ESM%3C/text%3E%3C/svg%3E">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden]:not([hidden=until-found i]) { display: none !important; }
+.hero { grid-template-columns: minmax(0, 1fr) !important; }
+@media (min-width: 700px) and (max-width: 860px) { .hero .cta { gap: 8px; } .hero .cta .btn { padding: 10px 13px; font-size: .86rem; } }
+@media (min-width: 700px) {
+  .hero > div { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); grid-template-areas: "eb addr" "name cta" "lede cta"; column-gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .hero > div > .eyebrow { grid-area: eb; margin: 0; align-self: center; }
+  .hero > div > h1 { grid-area: name; margin: 14px 0 18px; white-space: nowrap; font-size: clamp(2rem, 4.6vw, 4.4rem); }
+  .hero > div > .lede { grid-area: lede; margin: 0; }
+  .hero > div > .hero-addr { grid-area: addr; align-self: center; justify-self: start; width: 260px; margin: 0; }
+  .hero > div > .cta { grid-area: cta; align-self: start; margin-top: 18px; display: grid; grid-template-columns: 260px; justify-self: start; gap: 10px; }
+  .hero > div > .cta .btn { justify-content: center; padding: 12px 18px; font-size: .94rem; }
+}
+
+
+/* type limits: nothing above 48px; reading text, roles, nav and buttons at least 16px */
+h1, .hero > div > h1, #view-page h2 { font-size: 48px !important; }
+.hero .lede, .hero > div > .lede { font-size: 18px !important; }
+.case-sec p, .case-sec li, .contrib li, .timeline li, .c-body p, .c-body li, .body p, .body li, .ri-intro, .skills dd, .exp-side dd, .skills-x, .edu p, .edu-cw-row span:not(b), .role, .role-sub, .case-role span:not(.when), .c-proj, nav ul a, .btn, .hero .cta .btn, .hero > div > .cta .btn, .hero-addr code { font-size: 16px !important; }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a single scrolling page. Hero with a live two-link arm, then a project index (rows that expand), about, experience, contact. */
+:root {
+  --paper: #f7f6f0;
+  --panel: #eeede4;
+  --ink: #3d362d;
+  --muted: #7b7366;
+  --line: #e2ded3;
+  --accent: #6b8a54;
+  --accent-soft: #dfe4d7;
+  color-scheme: light;
+  --display: "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.6 var(--body);
+  padding-inline: 20px; padding-block: 0;
+}
+.wrap { max-width: 1040px; margin-inline: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* nav */
+nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  background: var(--paper); border-bottom: 1px solid var(--line);
+  margin-inline: -20px; padding: 14px 20px;
+}
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.mark { font: 800 1rem/1 var(--display); font-stretch: 112%; letter-spacing: .01em; text-decoration: none; }
+.mark span { color: var(--accent); }
+nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+nav ul a { text-decoration: none; font-size: .92rem; color: var(--muted); }
+nav ul a:hover { color: var(--ink); }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; padding-block: 64px 48px; }
+.hero > * { min-width: 0; }
+.eyebrow { font: 500 .74rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 {
+  font: 900 clamp(2.4rem, 6.4vw, 4.4rem)/.9 var(--display); font-stretch: 68%;
+  letter-spacing: -.01em; margin: 18px 0 22px; text-transform: uppercase; text-wrap: balance;
+}
+h1 em { font-style: normal; font-stretch: 125%; font-weight: 400; display: block; font-size: .5em; letter-spacing: .02em; margin-top: 10px; color: var(--muted); }
+.lede { max-width: 34ch; font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.4; font-weight: 500; color: var(--ink); margin: 0 0 28px; text-wrap: balance; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid var(--ink); text-decoration: none; font-weight: 600; font-size: .94rem; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.page-view section { border-top: 0; padding-block: 56px 72px; }
+.page-view h2 { font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: .9; font-stretch: 68%; }
+.page-view .sec-head { margin-bottom: 36px; }
+.page-view .two h2 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+nav ul a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+section, #top { scroll-margin-top: 64px; }
+.try { display: inline-block; margin-top: 14px; font-weight: 600; font-size: .94rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.try:hover { color: var(--ink); }
+@keyframes ll-spin { to { transform: rotate(360deg); } }
+
+/* compact lab header: title + emblem on the left, what/why/how stacked on the right */
+@media (min-width: 781px) {
+  .lab-head { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "intro about"; gap: 48px; align-items: start; padding-block: 48px 40px; }
+  .lab-about { grid-template-columns: 1fr !important; gap: 0 !important; }
+  .lab-about div { padding: 12px 0; gap: 4px; }
+  .lab-about div:first-child { border-top: 0; padding-top: 0; }
+  .lab-about dd { font-size: 1rem; line-height: 1.55; max-width: none; }
+  .lab-intro { grid-template-columns: 1fr; gap: 18px; justify-items: start; align-items: start; align-self: start; }
+  .lab-intro .eyebrow { line-height: 1.2; }
+  .lab-about .eyebrow, .lab-about dt { line-height: 1.2; }
+  .lab-intro .lab-logo { margin-left: 0; width: 200px; }
+  .lab-intro .lab-h { margin-bottom: 0; }
+}
+@keyframes cf-in { from { opacity: 0; transform: translateY(-8px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+
+/* sections */
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+#view-home #home-experience { border-top: 0; padding-top: 16px; }
+#view-home #home-projects { padding-bottom: 32px; }
+.sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+h2 { font: 900 clamp(2rem, 5vw, 3rem)/1 var(--display); font-stretch: 72%; text-transform: uppercase; margin: 0; }
+
+.filters { display: flex; gap: 6px; flex-wrap: wrap; }
+.filters button {
+  font: 500 .78rem/1 var(--mono); letter-spacing: .04em; padding: 8px 12px;
+  border: 1px solid var(--line); background: transparent; color: var(--muted); cursor: pointer;
+}
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* project index */
+.index { border-top: 1px solid var(--ink); }
+.proj { border-bottom: 1px solid var(--line); }
+.proj summary {
+  list-style: none; cursor: pointer;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline;
+  padding: 22px 0;
+}
+.proj.static .ps { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: baseline; padding: 22px 0; }
+.proj.static .tog { visibility: hidden; }
+.proj summary::-webkit-details-marker { display: none; }
+.proj summary > * { min-width: 0; }
+.pt { font: 800 clamp(1.3rem, 3vw, 1.75rem)/1.1 var(--display); font-stretch: 100%; transition: color .15s; }
+.proj summary:hover .pt { color: var(--accent); }
+.extras-list .pt { font-size: clamp(1.05rem, 2.2vw, 1.4rem); }
+.role-row { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; margin-top: 6px; }
+.role { font: 400 .92rem/1.4 var(--body); color: var(--muted); }
+.role-sub { display: block; margin-top: 2px; padding-left: 0; font: 400 .92rem/1.4 var(--body); color: var(--muted); }
+.when { font: 400 .8rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tog { font: 400 1.4rem/1 var(--mono); color: var(--muted); transition: transform .2s; }
+.proj[open] > summary .tog { transform: rotate(45deg); color: var(--accent); }
+.proj .tags { grid-column: 1 / -1; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 400 .72rem/1 var(--mono); padding: 5px 8px; background: var(--accent-soft); color: var(--ink); }
+.body { padding: 0 0 28px; }
+.body > div { min-width: 0; }
+.body ul { margin: 0; padding-left: 1.1em; max-width: 64ch; }
+.body li + li { margin-top: 6px; }
+
+/* about + experience */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.two > * { min-width: 0; }
+.about p { max-width: 60ch; margin: 0 0 14px; }
+.skills { display: grid; gap: 14px; margin-top: 22px; }
+.skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.skills dt { font: 500 .74rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.skills dd { margin: 0; font-size: .95rem; }
+.edu { margin-top: 28px; padding: 18px; background: var(--panel); }
+.edu h3 { font: 800 1.05rem/1.2 var(--display); margin: 0 0 4px; }
+.edu p { margin: 0; font-size: .92rem; color: var(--muted); }
+
+/* contact */
+.contact { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; }
+.contact > * { min-width: 0; }
+.addr { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font: 400 1rem/1.4 var(--mono); }
+.addr code { user-select: all; overflow-wrap: anywhere; }
+.copy { font: 500 .74rem/1 var(--mono); padding: 7px 10px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+footer { padding-block: 28px 40px; border-top: 1px solid var(--line); font: 400 .74rem/1.5 var(--mono); color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+@media (max-width: 780px) {
+  .hero, .two, .contact { grid-template-columns: 1fr; }
+  .hero { padding-block: 40px 36px; gap: 28px; }
+  .proj summary { grid-template-columns: 1fr auto; }
+  .tags { grid-column: 1 / -1; }
+  .skills div { grid-template-columns: 1fr; gap: 4px; }
+  nav ul { gap: 16px; }
+}
+.about-photo { margin: 0; justify-self: end; align-self: start; width: min(100%, 360px); }
+.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--line); }
+@media (max-width: 780px) and (min-width: 561px) { #about .two { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 560px) { .about-photo { justify-self: start; width: min(100%, 320px); } }
+/* keep emblems and photo beside their text at every width */
+@media (max-width: 780px) {
+  .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .lab-logo.hero-logo { width: 100%; }
+  #about .two { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; }
+  .about-photo { justify-self: end; width: 100%; }
+}
+@media (max-width: 560px) {
+  .hero .cta .btn { padding: 10px 14px; font-size: .88rem; }
+}
+#about .two > .about { grid-column: 1; grid-row: 1; }
+#about .two > .about-photo { grid-column: 2; grid-row: 1; }
+@media (max-width: 560px) {
+  #about .two { display: block; }
+  #about .two > .about-photo { float: right; width: 42%; margin: 4px 0 10px 16px; }
+}
+@media (min-width: 561px) {
+  #about .two { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  #about .about p { font-size: 1.12rem; line-height: 1.75; }
+  #about .two > .about-photo { align-self: stretch; justify-self: end; position: relative; min-height: 300px; width: min(100%, 380px); }
+  #about .two > .about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 62%; }
+  #about .about p:last-child { margin-bottom: 0; }
+  #about .about h2 { line-height: .82; }
+}
+.sec-head .more { font-weight: 600; font-size: .94rem; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.sec-head .more:hover { color: var(--ink); }
+@keyframes dv-drive { 0% { left: -64px; } 90%, 100% { left: 100%; } }
+@keyframes dv-trail { 0% { width: 0; opacity: 1; } 90% { width: 100%; opacity: 1; } 100% { width: 100%; opacity: 0; } }
+#view-home #contact { display: none; }
+.hero-addr { margin: 0 0 16px; }
+/* project case study (Projects tab) */
+.case { padding-block: 32px 44px; }
+.case-eyebrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 500 .74rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.case-status { font: 500 .7rem/1 var(--mono); letter-spacing: .06em; padding: 5px 9px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); text-transform: none; }
+.case-title { font: 900 clamp(1.6rem, 3.6vw, 2.4rem)/1.05 var(--display); font-stretch: 80%; margin: 12px 0 8px; }
+.case-role { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; font-size: 1.02rem; color: var(--muted); margin-bottom: 14px; }
+.case-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 40px; margin-top: 34px; }
+.case-grid > * { min-width: 0; }
+.case .case-sec { padding: 0; border-top: 0; }
+.case-sec + .case-sec { margin-top: 36px; }
+.case h4 { font: 500 .74rem/1.2 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.case-sec p { margin: 0; max-width: 64ch; font-size: 1rem; line-height: 1.7; }
+.case-side { align-self: start; background: var(--panel); border: 1px solid var(--line); padding: 22px; }
+.case-side h4 { border-bottom-color: color-mix(in srgb, var(--line) 70%, var(--ink)); }
+.contrib + .contrib { margin-top: 20px; }
+.contrib h5 { font: 800 1.02rem/1.25 var(--display); margin: 0 0 8px; }
+.contrib ul { margin: 0; padding-left: 1.1em; font-size: .93rem; line-height: 1.55; }
+.contrib li + li { margin-top: 6px; }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--line); display: grid; gap: 14px; }
+.timeline li { position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: 10px; font-size: .97rem; line-height: 1.5; }
+.timeline li::before { content: ""; position: absolute; left: -30px; top: .35em; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); background: var(--paper); }
+.timeline .t-done::before { background: var(--accent); }
+.timeline .t-now::before { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.timeline .t-next::before, .timeline .t-goal::before { border-color: var(--line); }
+.timeline.terms li { grid-template-columns: 5.4rem 1fr; }
+.timeline b small { display: block; font-size: .64rem; line-height: 1.3; letter-spacing: .06em; color: var(--muted); opacity: .8; }
+.timeline .t-done b small { color: var(--accent); opacity: 1; }
+.contrib code { font: 400 .85em var(--mono); background: var(--panel); padding: 1px 4px; overflow-wrap: anywhere; }
+.timeline b { font: 500 .72rem/1.9 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 780px) {
+  .case-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+.case { padding-block: 0; }
+.proj summary.case-sum { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 8px 24px; padding: 30px 0 26px; }
+.case-sum .tog { margin-top: 6px; }
+.case-sum:hover .case-title { color: var(--accent); }
+.case-title { transition: color .15s; }
+.case[open] .case-grid { margin-top: 6px; padding-bottom: 44px; }
+.case-head .tags { margin-bottom: 0; }
+.case-sec p + p { margin-top: 14px; }
+.case-fig { margin: 22px 0 0; }
+.case-fig .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+.case-fig img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.case-fig img.chart { aspect-ratio: auto; object-fit: contain; }
+.case-fig figcaption { margin-top: 8px; font: 400 .74rem/1.4 var(--mono); color: var(--muted); }
+.case-cover { margin: 0 0 26px; }
+.lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(38,36,31,.86); display: flex; align-items: center; justify-content: center; padding: 24px; padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
+.lightbox img { max-width: 100%; max-height: 100%; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+.lightbox[hidden] { display: none; }
+.lb-close { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 16px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.case-col { align-self: start; min-width: 0; }
+.site-link { margin-top: 18px; }
+.case-col .case-side { align-self: auto; }
+.case-link { margin-top: 14px; width: 100%; justify-content: center; }
+.findings { margin: 16px 0 0; padding-left: 1.1em; max-width: 64ch; }
+.findings li { line-height: 1.65; }
+.findings li + li { margin-top: 10px; }
+.findings b { font-weight: 600; }
+.deliv { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 22px; align-items: start; }
+.deliv-cover { margin: 0; }
+.deliv-cover .zoom { display: block; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in; width: 100%; }
+.deliv-cover img { display: block; width: 100%; height: auto; }
+.deliv-body h5 { font: 800 1.15rem/1.2 var(--display); margin: 0 0 8px; }
+.deliv-body p { margin: 0; }
+@media (max-width: 480px) { .deliv { grid-template-columns: 110px minmax(0, 1fr); gap: 14px; } }
+.side-deliv { margin-top: 28px; }
+.case-col .deliv { grid-template-columns: 96px minmax(0, 1fr); grid-template-areas: "cover h" "p p" "pills pills"; gap: 12px 14px; align-items: center; }
+.case-col .deliv-cover { grid-area: cover; }
+.case-col .deliv-body { display: contents; }
+.case-col .deliv-body h5 { grid-area: h; margin: 0; }
+.case-col .deliv-body p { grid-area: p; font-size: .93rem; line-height: 1.55; }
+/* course list inside the Robotics Systems case */
+.courses { margin-top: -12px; }
+.course { border-bottom: 1px solid var(--line); }
+.proj .course > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 0; }
+.c-thumb { aspect-ratio: 1656 / 1310; border: 1px solid var(--line); background: #fff; overflow: hidden; display: grid; place-items: center; }
+.c-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.c-thumb i { font: 500 .6rem/1.2 var(--mono); font-style: normal; color: var(--accent); text-align: center; }
+.c-thumb:has(i) { border-style: dashed; background: transparent; }
+@media (max-width: 560px) { .proj .course > summary { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; } }
+.course > summary::-webkit-details-marker { display: none; }
+.course > summary:hover .c-name { color: var(--accent); }
+.c-head { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.c-code { display: flex; align-items: center; gap: 10px; font: 500 .72rem/1 var(--mono); letter-spacing: .1em; color: var(--accent); }
+.c-name { font: 800 1.2rem/1.2 var(--display); transition: color .15s; }
+.c-proj { font-size: .93rem; color: var(--muted); }
+.course[open] > summary .tog { transform: rotate(45deg); color: var(--accent); }
+.c-body { padding: 0 0 22px; }
+.c-body h5 { font: 500 .68rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 18px 0 6px; }
+.c-body h5:first-child { margin-top: 2px; }
+.c-body p { margin: 0; max-width: 64ch; font-size: .96rem; line-height: 1.65; }
+.c-body ul { margin: 0; padding-left: 1.1em; font-size: .96rem; line-height: 1.6; max-width: 64ch; }
+.c-body ul.timeline { padding: 0 0 0 22px; margin: 4px 0 0 9px; font-size: .96rem; }
+.c-body .timeline li + li { margin-top: 0; }
+.c-body li + li { margin-top: 4px; }
+.c-photo { margin: 16px 0 0; width: min(100%, 380px); }
+.c-photo .zoom { display: block; width: 100%; padding: 0; border: 1px solid var(--line); background: #fff; cursor: zoom-in; }
+.c-photo .zoom:hover { border-color: var(--accent); }
+.c-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1656 / 1310; object-fit: cover; }
+.tg + .tg { margin-top: 9px; }
+.tools-panel.side-deliv { margin-top: 18px; }
+.tools-panel h4 { margin-bottom: 10px; padding-bottom: 8px; }
+.tg h5 { font: 500 .68rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.tg .tags { margin: 0; }
+.variants { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.variants li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.vn { font: 900 1.25rem/1 var(--display); font-stretch: 80%; color: var(--accent); }
+.variants b { font: 800 .98rem/1.2 var(--display); }
+.variants .vd { font-size: .88rem; color: var(--muted); }
+.variants .vd { margin-left: 10px; }
+.variants p { margin: 2px 0 0; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.pips { display: flex; gap: 2px; }
+.pips i { width: 5px; height: 10px; border-radius: 1px; background: var(--line); }
+.pips i.on { background: var(--accent); }
+.ai-fig { margin-top: 20px; width: 100%; }
+.ai-fig .zoom { background: #528229; }
+.ai-fig img.fit { aspect-ratio: auto; object-fit: contain; }
+.case-sec + .case-sec.ai-cont { margin-top: 20px; }
+.ai-cont .courses { margin-top: 0; }
+#projects .proj .course.nothumb > summary { grid-template-columns: minmax(0, 1fr) auto; }
+.course.nothumb .c-code { text-transform: uppercase; }
+@media (max-width: 480px) { .variants li { grid-template-columns: 2.2rem minmax(0, 1fr); } .pips { grid-column: 2; } }
+@media (min-width: 781px) { .exp-page { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.edu-top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin: 0 0 40px; padding: 22px 24px; border-top: 3px solid var(--accent); }
+.edu-top h3 { font-size: 1.3rem; margin-bottom: 4px; }
+.edu-top p { font-size: 1rem; }
+.edu-cw-row { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.edu-cw-row b { flex-basis: 100%; font: 500 .68rem/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.edu-cw-row span { font-size: .85rem; padding: 6px 10px; border: 1px solid var(--line); background: var(--paper); }
+.edu-when { font: 500 .85rem/1.5 var(--mono); color: var(--ink); text-align: right; }
+.edu-when span { display: block; color: var(--muted); font-weight: 400; }
+.exp-side { padding-top: 0; }
+@media (min-width: 781px) { .exp-page .exp-side { position: sticky; top: 92px; align-self: start; } }
+.exp-side .skills div { grid-template-columns: 1fr; gap: 4px; }
+.exp-side .skills dd { font-size: .95rem; line-height: 1.5; }
+@media (max-width: 780px) { .exp-side { padding-top: 0; } .edu-when { text-align: left; } }
+.ri-intro { margin: 0 0 18px; max-width: 64ch; }
+.ri-course + .ri-course { margin-top: 22px; padding-top: 18px; border-top: 1px dashed var(--line); }
+.ri-course h5 { font: 800 1.02rem/1.3 var(--display); margin: 0 0 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.sub-when { font: 400 .78rem/1.4 var(--mono); color: var(--muted); }
+.ri-course .tags { margin-bottom: 10px; }
+.inv-head { margin: 48px 0 14px; }
+.roles { list-style: none; margin: 0 0 0 6px; padding: 0 0 0 22px; border-left: 2px solid var(--line); display: grid; gap: 16px; }
+.roles > li { position: relative; }
+.roles > li::before { content: ""; position: absolute; left: -30px; top: .3em; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); }
+.roles > li.now::before { box-shadow: 0 0 0 4px var(--accent-soft); }
+.roles h5 .sub-when { margin-left: auto; }
+.roles h5 { display: flex; align-items: center; gap: 10px; font: 800 1.02rem/1.3 var(--display); margin: 0 0 6px; }
+.roles ul { margin: 0; padding-left: 1.1em; list-style: disc; }
+.skills-x { list-style: none; margin: 0; padding: 0; }
+.skills-x li { display: grid; gap: 4px; padding: 3px 0 4px; border-top: 1px solid var(--line); }
+.skills-x li:first-child { border-top: 0; padding-top: 0; }
+.skills-x li > span:first-child { font: 800 .98rem/1.25 var(--display); }
+.sk-c { display: flex; flex-wrap: wrap; gap: 5px; }
+.sk-c i { font: 500 .7rem/1 var(--mono); font-style: normal; padding: 4px 7px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); }
+</style>
+
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">Sydney Miller<span>.</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+ <div id="view-home">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Portfolio · Worcester, MA</div>
+      <h1>Sydney Miller<em>Robotics Engineer</em></h1>
+      <p class="lede">Working on autonomous and embedded robotic systems, with a focus on sensor integration, controls, navigation, and AI.</p>
+      <div class="addr hero-addr"><code>srmiller@wpi.edu</code><button class="copy" type="button">Copy</button></div>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="SydneyMiller_Resume.pdf" download="SydneyMiller_Resume.pdf">Resume ↓</a>
+        <a class="btn" href="https://www.linkedin.com/in/sydney-r-miller" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/sydmoon11" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="two">
+      <figure class="about-photo">
+        <img src="images/about-syd.jpg" width="720" height="960" alt="Sydney smiling at the top of the Eiffel Tower at sunset, with Paris lit up behind her">
+      </figure>
+      <div class="about">
+        <h2 style="margin-bottom:22px">About Me</h2>
+        <p>Hi, I'm Syd! I'm a Robotics Engineering student at WPI, graduating in May 2027. Through my coursework and hands-on projects, I've gained experience with autonomous and embedded systems, sensor integration, controls, navigation, and AI. I'm excited to keep building on these skills, take on new challenges, and work with others to create technology that makes a difference. I'm currently looking for a full-time, entry-level engineering role in robotics or a related field.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="home-projects">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <a class="more" href="#projects">All projects →</a>
+    </div>
+    <div class="index">
+      <details class="proj" data-cat="robotics software">
+        <summary>
+          <span><span class="pt">Crimson Current</span><span class="role-row"><span class="role">Major Qualifying Project</span><span class="when">Aug 2026 – Present</span></span><span class="role-sub">RoboSub AUV</span></span>
+          <span class="tog" aria-hidden="true">+</span>
+          <span class="tags"><span class="tag">Autonomous Navigation</span><span class="tag">Computer Vision</span><span class="tag">OpenCV</span><span class="tag">Python</span><span class="tag">ROS 2</span></span>
+        </summary>
+        <div class="body">
+          <div><ul>
+            <li>Leading WPI's RoboSub MQP team, Crimson Current, as we design and build an autonomous underwater vehicle for RoboSub 2027.</li>
+            <li>Developing the submarine's computer vision and navigation software using Python, OpenCV, and ROS 2.</li>
+          </ul></div>
+        </div>
+      </details>
+
+      <details class="proj" data-cat="robotics">
+        <summary>
+          <span><span class="pt">Robotics Systems Design &amp; Integration</span><span class="role-row"><span class="role">WPI Robotics Courses</span><span class="when">2023 – 2026</span></span><span class="role-sub">Mobile Robots and Manipulators</span></span>
+          <span class="tog" aria-hidden="true">+</span>
+          <span class="tags"><span class="tag">C/C++</span><span class="tag">Controls</span><span class="tag">Kinematics</span><span class="tag">MSP430</span><span class="tag">Sensor Fusion</span></span>
+        </summary>
+        <div class="body">
+          <div><ul>
+            <li>Designed and built robotic systems integrating mechanical components, actuators, sensors, electronics, and software.</li>
+            <li>Applied kinematics, controls, sensor fusion, computer vision, and trajectory planning to autonomous mobile robots and manipulators.</li>
+          </ul></div>
+        </div>
+      </details>
+
+      <details class="proj" data-cat="software">
+        <summary>
+          <span><span class="pt">Closetful</span><span class="role-row"><span class="role">Personal Project</span><span class="when">Sep 2026 – Present</span></span><span class="role-sub">AI Outfit Recommendation App</span></span>
+          <span class="tog" aria-hidden="true">+</span>
+          <span class="tags"><span class="tag">AI</span><span class="tag">App Development</span><span class="tag">Color Detection</span><span class="tag">Outfit Scoring</span><span class="tag">Weather API</span></span>
+        </summary>
+        <div class="body">
+          <div><ul>
+            <li>Designed and built an app that recommends outfits from your own wardrobe based on color, style, and the local weather.</li>
+            <li>Developed features including photo-based wardrobe storage, automatic color detection, live weather integration, and outfit scoring.</li>
+          </ul></div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+
+
+  <section id="home-experience">
+    <div class="sec-head">
+      <h2>Experience</h2>
+      <a class="more" href="#experience">Full experience →</a>
+    </div>
+    <div class="index">
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Robotics Instructor</span><span class="role-row"><span class="role">iD Tech</span><span class="when">Jun – Aug 2026</span></span><span class="role-sub">Massachusetts Institute of Technology</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+            <span class="tags"><span class="tag">3D Printing</span><span class="tag">Arduino</span><span class="tag">Robotics Education</span></span>
+          </summary>
+          <div class="body"><div>
+            <p class="ri-intro">During my time at iD Tech, I taught two different BattleBots courses, helping students learn about robotics through hands-on projects and competitions.</p>
+            <div class="ri-course">
+              <h5>BattleBots® Camp: 3D Printing and Engineering with Take-Home Robot</h5>
+              <ul>
+                <li>Taught students how to build robots, including wiring electronics and connecting microcontrollers and motor drivers.</li>
+                <li>Taught Arduino IDE, Bluetooth controls, and 3D printing to create custom weapons and personalize their robots.</li>
+                <li>Helped students test, troubleshoot, and improve their robots for BattleBots competitions.</li>
+              </ul>
+            </div>
+            <div class="ri-course">
+              <h5>BattleBots® Camp with VEX Robotics (All Girls Session)</h5>
+              <ul>
+                <li>Taught students how to build and control robots using the VEX V5 system.</li>
+                <li>Helped students design, test, and improve their robots for BattleBots competitions.</li>
+                <li>Led group discussions to build confidence, encourage teamwork, and help students feel more comfortable in STEM.</li>
+              </ul>
+            </div>
+          </div></div>
+        </details>
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Summer Transition Assistant &amp; Coordinator</span><span class="role-row"><span class="role">Office of Academic Advising</span><span class="when">Jun 2025 &amp; Jun 2026</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+            <span class="tags"><span class="tag">Event Logistics</span><span class="tag">Mentorship</span><span class="tag">Team Management</span></span>
+          </summary>
+          <div class="body"><div><ul>
+            <li>Served as a team lead during First-Year Welcome Experience, helping support 1,300+ incoming WPI students.</li>
+            <li>Led a team of 10 Summer Transition Assistants, coordinating schedules, assigning tasks, and managing event logistics.</li>
+            <li>Worked with the Office of Academic Advising to organize events, support students, and handle issues throughout the program.</li>
+          </ul></div></div>
+        </details>
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Senior Community Advisor</span><span class="role-row"><span class="role">Office of Academic Advising</span><span class="when">Jan 2024 – Dec 2025</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+            <span class="tags"><span class="tag">Peer Advising</span><span class="tag">Staff Development</span><span class="tag">Team Supervision</span></span>
+          </summary>
+          <div class="body"><div>
+            <div class="ri-course">
+              <h5>Senior Community Advisor<span class="sub-when">Jan – Dec 2025</span></h5>
+              <ul>
+                <li>Helped oversee and support around 60 Community Advisors.</li>
+                <li>Helped train and mentor Community Advisors, answering questions and supporting them throughout the year.</li>
+                <li>Worked with the Office of Academic Advising to plan community programs and help resolve issues.</li>
+              </ul>
+            </div>
+            <div class="ri-course">
+              <h5>Community Advisor<span class="sub-when">Jan – Dec 2024</span></h5>
+              <ul>
+                <li>Mentored 24 first-year students, helping them adjust to college academically, socially, and personally.</li>
+                <li>Met regularly with students to check in, answer questions, and connect them with campus resources.</li>
+                <li>Organized community events to help students meet each other and feel more connected to WPI.</li>
+              </ul>
+            </div>
+          </div></div>
+        </details>
+    </div>
+  </section>
+
+
+ </div>
+
+ <div id="view-page" class="page-view" hidden></div>
+ <div class="lightbox" id="lightbox" hidden><button type="button" class="lb-close" id="lb-close" aria-label="Close">×</button><img id="lb-img" alt=""></div>
+ <div id="page-store" hidden>
+  <section id="projects">
+    <div class="sec-head">
+      <h2>Projects</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" id="f-all" data-f="all" aria-pressed="true">All</button>
+        <button type="button" id="f-robotics" data-f="robotics" aria-pressed="false">Robotics</button>
+        <button type="button" id="f-software" data-f="software" aria-pressed="false">Software</button>
+        <button type="button" id="f-research" data-f="research" aria-pressed="false">Research</button>
+      </div>
+    </div>
+
+    <div class="index">
+      <details class="proj case" data-cat="robotics software" open>
+        <summary class="case-sum">
+        <div class="case-head">
+          <div class="case-eyebrow"><span>Major Qualifying Project</span><span class="case-status">In progress</span></div>
+          <h3 class="case-title">Crimson Current</h3>
+          <div class="case-role"><span>RoboSub AUV</span><span class="when">Aug 2026 – Present</span></div>
+          <div class="tags"><span class="tag">Autonomous Navigation</span><span class="tag">Computer Vision</span><span class="tag">OpenCV</span><span class="tag">Python</span><span class="tag">ROS 2</span></div>
+        </div>
+        <span class="tog" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="case-grid">
+          <div class="case-main">
+            <section class="case-sec">
+              <h4>Project Overview</h4>
+              <p>For our Major Qualifying Project (MQP) at WPI, our team is designing and building an autonomous underwater vehicle named Crimson Current for the 2027 RoboSub competition. Our goal is to create a submarine capable of navigating underwater, identifying objects, and completing competition tasks autonomously.</p>
+            </section>
+
+            <section class="case-sec">
+              <h4>Technical Development</h4>
+              <p>Our team has developed a modular 3D-printed submarine design, custom mechanical systems, and a PCB for power distribution. We're developing the software using Python and ROS 2 to connect computer vision, navigation, sensors, and motion control. We're also using Stonefish to simulate underwater conditions and test our software before integrating it with the physical submarine.</p>
+            </section>
+
+            <section class="case-sec">
+              <h4>Progress Update</h4>
+              <ul class="timeline terms">
+                <li class="t-done"><b>A-Term<small>Complete</small></b>Researched existing RoboSub designs and developed the initial navigation pipeline using simulated object detections.</li>
+                <li class="t-done"><b>B-Term<small>Complete</small></b>Integrated camera processing and object detection, expanded path planning, and developed ROS 2 packages for computer vision and navigation.</li>
+                <li class="t-next"><b>C-Term</b>Continue software development, integrate the mechanical, electrical, and software systems, and begin testing the physical submarine.</li>
+                <li class="t-next"><b>D-Term</b>Continue pool testing, identify and fix issues based on testing results, and practice competition tasks to improve reliability and performance.</li>
+                <li class="t-goal"><b>Goal</b>Compete at RoboSub 2027 with a fully autonomous underwater vehicle.</li>
+              </ul>
+            </section>
+          </div>
+
+          <div class="case-col">
+            <aside class="case-side">
+              <h4>My Contributions</h4>
+              <div class="contrib">
+                <h5>Project Leadership</h5>
+                <ul>
+                  <li>Lead the overall MQP team by organizing meetings, coordinating tasks between subteams, and keeping everyone on track.</li>
+                  <li>Oversee software development and work with the mechanical and electrical teams to ensure our systems can work together.</li>
+                  <li>Designed and developed the team's website to showcase our submarine.</li>
+                </ul>
+              </div>
+              <div class="contrib">
+                <h5>Computer Vision &amp; Path Navigation</h5>
+                <ul>
+                  <li>Developed computer vision software using Python, OpenCV, and an Arducam, implementing HSV color filtering, noise reduction, contour detection, and object detection.</li>
+                  <li>Developed waypoint generation and trajectory planning algorithms, integrated computer vision and navigation into ROS 2 packages, and began designing a two-camera localization system using IMU data, visual-inertial odometry, SLAM, and triangulation.</li>
+                </ul>
+              </div>
+            </aside>
+            <a class="btn primary site-link" href="https://sydmoon11.github.io/crimson-current/" target="_blank" rel="noopener">Visit the team website ↗</a>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj case" data-cat="robotics">
+        <summary class="case-sum">
+        <div class="case-head">
+          <div class="case-eyebrow"><span>WPI Robotics Courses</span></div>
+          <h3 class="case-title">Robotics Systems Design &amp; Integration</h3>
+          <div class="case-role"><span>Mobile Robots and Manipulators</span><span class="when">2023 – 2026</span></div>
+          <div class="tags"><span class="tag">C/C++</span><span class="tag">Controls</span><span class="tag">Kinematics</span><span class="tag">MSP430</span><span class="tag">Sensor Fusion</span></div>
+        </div>
+        <span class="tog" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="case-grid">
+          <div class="case-main">
+            <section class="case-sec">
+              <h4>Projects Overview</h4>
+              <p>Through my robotics courses at WPI, I've gained hands-on experience designing, building, and programming different robotic systems. I've worked on mechanical design, embedded systems, sensors, controls, computer vision, and autonomous navigation.</p>
+            </section>
+
+            <section class="case-sec">
+              <h4>Courses</h4>
+              <div class="courses">
+            <details class="course">
+              <summary>
+                <span class="c-thumb"><img src="images/rbe-1001-thumb.jpg" alt=""></span><span class="c-head"><span class="c-code">RBE 1001</span><span class="c-name">Introduction to Robotics</span><span class="c-proj">Autonomous Fruit-Harvesting Robot</span></span>
+                <span class="tog" aria-hidden="true">+</span>
+              </summary>
+              <div class="c-body">
+                <h5>Technical Development</h5>
+                <p>Designed and built an autonomous fruit-harvesting robot capable of navigating a simulated orchard, collecting fruit from trees, and sorting it by color. The project combined mechanical design, sensor integration, embedded programming, and computer vision to allow the robot to navigate and complete tasks autonomously.</p>
+                <h5>My Contributions</h5>
+                <ul>
+                  <li>Collaborated with my team to design, build, and program the robot, integrating mechanical, electrical, and software components.</li>
+                  <li>Developed and tested autonomous navigation using sensor feedback to move through the orchard.</li>
+                  <li>Implemented a fruit collection and sorting system using camera-based color detection to identify fruit and place it into the correct bins.</li>
+                </ul>
+                <h5>Final Deliverable</h5>
+                <p>A fully autonomous fruit-harvesting robot designed to navigate a simulated orchard, collect fruit from trees, and sort it into designated bins based on color.</p>
+                <figure class="c-photo"><button type="button" class="zoom" aria-label="Enlarge: RBE 1001 team-built mobile robot"><img src="images/rbe-1001.jpg" alt="RBE 1001 team-built mobile robot with omni wheels, a lift mechanism, and front sensors"></button></figure>
+              </div>
+            </details>
+
+            <details class="course">
+              <summary>
+                <span class="c-thumb"><img src="images/rbe-2001-thumb.jpg" alt=""></span><span class="c-head"><span class="c-code">RBE 2001</span><span class="c-name">Unified Robotics I: Mechanical Applications in Robotics</span><span class="c-proj">Four-Bar Robotic Arm</span></span>
+                <span class="tog" aria-hidden="true">+</span>
+              </summary>
+              <div class="c-body">
+                <h5>Technical Development</h5>
+                <p>Designed and built a four-bar robotic arm mounted on a Romi robot to simulate a warehouse system. The goal was to pick up small boxes and place them at different heights using a manually controlled arm and claw. The project focused on mechanical design, planar kinematics, power transmission, and robotic manipulation.</p>
+                <h5>My Contributions</h5>
+                <ul>
+                  <li>Worked with my team to design and model the four-bar linkage mechanism in SolidWorks.</li>
+                  <li>3D printed and assembled the arm and claw, integrating them with the Romi platform.</li>
+                  <li>Applied kinematic principles to design the arm's movement and tested its ability to pick up and place boxes at different heights using a controller.</li>
+                </ul>
+                <h5>Final Deliverable</h5>
+                <p>A controller-operated Romi robot with a custom 3D-printed four-bar arm and claw, capable of picking up and placing boxes at multiple heights to simulate warehouse operations.</p>
+                <figure class="c-photo"><button type="button" class="zoom" aria-label="Enlarge: RBE 2001 four-bar robotic arm"><img src="images/rbe-2001.jpg" alt="RBE 2001 four-bar robotic arm mounted on a Romi robot"></button></figure>
+              </div>
+            </details>
+            <details class="course">
+              <summary>
+                <span class="c-thumb"><img src="images/rbe-2002-thumb.jpg" alt=""></span><span class="c-head"><span class="c-code">RBE 2002</span><span class="c-name">Unified Robotics II: Sensing and Perception in Robotics</span><span class="c-proj">Autonomous Garbage Collection Robot</span></span>
+                <span class="tog" aria-hidden="true">+</span>
+              </summary>
+              <div class="c-body">
+                <h5>Technical Development</h5>
+                <p>Programmed a Romi robot to autonomously locate, collect, transport, and dispose of simulated garbage. The project combined sensor integration, computer vision, feedback control, and autonomous navigation to allow the robot to identify garbage cans, pick up their contents, follow a grid, navigate a ramp, and safely unload the garbage at a designated location.</p>
+                <h5>My Contributions</h5>
+                <ul>
+                  <li>Integrated an OpenMV camera with AprilTag detection and ultrasonic and IR sensors to locate garbage cans and align the robot for collection.</li>
+                  <li>Programmed line following, grid-based navigation, and distance control using Pololu line sensors, PI control, and bang-bang control.</li>
+                  <li>Implemented IMU-based complementary filtering, cliff detection, and a Schmitt trigger circuit for reliable navigation and sensor feedback.</li>
+                  <li>Integrated a load cell, HX711 amplifier, and lifting mechanism to weigh, collect, and transport garbage.</li>
+                </ul>
+                <h5>Final Deliverable</h5>
+                <p>An autonomous Romi garbage collection robot capable of locating garbage cans using AprilTags, aligning and collecting garbage, navigating grid lines and ramps, detecting cliffs, and unloading its contents at a designated disposal location.</p>
+                <figure class="c-photo"><button type="button" class="zoom" aria-label="Enlarge: RBE 2002 Romi robot"><img src="images/rbe-2002.jpg" alt="RBE 2002 Romi robot with a sensor-equipped arm, camera, and breadboard" style="object-position: 50% 60%"></button></figure>
+              </div>
+            </details>
+            <details class="course">
+              <summary>
+                <span class="c-thumb"><img src="images/rbe-3001-thumb.jpg" alt=""></span><span class="c-head"><span class="c-code">RBE 3001</span><span class="c-name">Unified Robotics III: Manipulation</span><span class="c-proj">Vision-Guided Robotic Manipulator</span></span>
+                <span class="tog" aria-hidden="true">+</span>
+              </summary>
+              <div class="c-body">
+                <h5>Technical Development</h5>
+                <p>Programmed a four-degree-of-freedom OpenManipulator-X robotic arm using MATLAB. Throughout the course, we worked on joint control, forward and inverse kinematics, trajectory planning, velocity calculations, and computer vision. For the final project, we combined these concepts to develop an automated pick-and-place system that detected colored balls, picked them up, and sorted them into designated bins.</p>
+                <h5>My Contributions</h5>
+                <ul>
+                  <li>Programmed joint-space control and developed forward and inverse kinematics using Denavit-Hartenberg (DH) parameters and transformation matrices.</li>
+                  <li>Implemented trajectory planning, Jacobian-based velocity calculations, and singularity detection to control and analyze the robot's movement.</li>
+                  <li>Integrated camera calibration, color detection, and coordinate transformations with the robot's motion control for automated object sorting.</li>
+                </ul>
+                <h5>Final Deliverable</h5>
+                <p>A fully functional, vision-guided OpenManipulator-X robotic arm that autonomously detected, picked up, and sorted colored balls into designated bins using MATLAB.</p>
+                <figure class="c-photo"><button type="button" class="zoom" aria-label="Enlarge: RBE 3001 OpenManipulator-X arm"><img src="images/rbe-3001.jpg" alt="RBE 3001 OpenManipulator-X arm above a checkerboard with colored balls for vision-guided sorting" style="object-position: 50% 30%"></button></figure>
+              </div>
+            </details>
+            <details class="course">
+              <summary>
+                <span class="c-thumb"><img src="images/rbe-3002-thumb.jpg" alt=""></span><span class="c-head"><span class="c-code">RBE 3002</span><span class="c-name">Unified Robotics IV: Navigation</span><span class="c-proj">Autonomous Mobile Robot Navigation</span></span>
+                <span class="tog" aria-hidden="true">+</span>
+              </summary>
+              <div class="c-body">
+                <h5>Technical Development</h5>
+                <p>Programmed a TurtleBot3 mobile robot using Python and ROS 2, with Gazebo for simulation and RViz for visualization. Throughout the course, we worked on motion control, path planning, SLAM, localization, and autonomous navigation.</p>
+                <h5>My Contributions</h5>
+                <ul>
+                  <li>Developed the robot's motion control algorithms, focusing on turning, driving, and accurately navigating between waypoints using coordinate transformations and odometry.</li>
+                  <li>Created my own implementation of Adaptive Monte Carlo Localization (AMCL) using a Bayes filter to help the robot determine its position within a known map.</li>
+                  <li>Used Gazebo and RViz to test, visualize, and troubleshoot the robot's movement, mapping, and localization, while working with SLAM and LiDAR data.</li>
+                </ul>
+                <h5>Final Deliverable</h5>
+                <p>An autonomous TurtleBot3 mobile robot capable of exploring and mapping an unknown maze, returning to its starting position, localizing itself after being repositioned, and navigating to a designated goal using Python and ROS 2.</p>
+                <figure class="c-photo"><button type="button" class="zoom" aria-label="Enlarge: RBE 3002 TurtleBot3"><img src="images/rbe-3002.jpg" alt="RBE 3002 TurtleBot3 mobile robot with a lidar sensor driving in a test maze"></button></figure>
+              </div>
+            </details>
+              </div>
+            </section>
+          </div>
+
+          <div class="case-col">
+            <aside class="case-side">
+              <h4>Skills Across Courses</h4>
+              
+              <ul class="skills-x">
+                <li><span>Kinematics &amp; Manipulation</span><span class="sk-c"><i>2001</i><i>3001</i></span></li>
+                <li><span>Controls</span><span class="sk-c"><i>1001</i><i>2002</i><i>3001</i><i>3002</i></span></li>
+                <li><span>Embedded Systems</span><span class="sk-c"><i>1001</i><i>2002</i></span></li>
+                <li><span>Sensor Fusion</span><span class="sk-c"><i>2002</i><i>3002</i></span></li>
+                <li><span>Computer Vision</span><span class="sk-c"><i>1001</i><i>2002</i><i>3001</i></span></li>
+                <li><span>Autonomous Navigation</span><span class="sk-c"><i>2002</i><i>3002</i></span></li>
+                <li><span>SLAM &amp; Localization</span><span class="sk-c"><i>3002</i></span></li>
+                <li><span>Mechanical Design</span><span class="sk-c"><i>1001</i><i>2001</i></span></li>
+                <li><span>System Integration</span><span class="sk-c"><i>1001</i><i>2001</i><i>2002</i><i>3001</i></span></li>
+              </ul>
+            </aside>
+            <section class="case-sec side-deliv tools-panel" id="rbe-tools"><h4>Tools &amp; Platforms</h4><div class="tg"><h5>Robot Platforms</h5><div class="tags"><span class="tag">OpenManipulator-X</span><span class="tag">Romi</span><span class="tag">TurtleBot3</span></div></div><div class="tg"><h5>Software</h5><div class="tags"><span class="tag">Gazebo</span><span class="tag">MATLAB</span><span class="tag">ROS 2</span><span class="tag">RViz</span><span class="tag">SolidWorks</span></div></div><div class="tg"><h5>Hardware &amp; Fabrication</h5><div class="tags"><span class="tag">3D Printing</span><span class="tag">HX711 Load Cell</span><span class="tag">IMU</span><span class="tag">IR &amp; Ultrasonic</span><span class="tag">LiDAR</span><span class="tag">OpenMV Camera</span><span class="tag">Pololu Line Sensors</span></div></div></section>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj case" data-cat="software">
+        <summary class="case-sum">
+        <div class="case-head">
+          <div class="case-eyebrow"><span>Personal Project</span><span class="case-status">In progress</span></div>
+          <h3 class="case-title">Closetful</h3>
+          <div class="case-role"><span>AI Outfit Recommendation App</span><span class="when">Sep 2026 – Present</span></div>
+          <div class="tags"><span class="tag">AI</span><span class="tag">Color Detection</span><span class="tag">Image Processing</span><span class="tag">Outfit Scoring</span><span class="tag">Weather API</span></div>
+        </div>
+        <span class="tog" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="case-grid">
+          <div class="case-main">
+            <section class="case-sec">
+              <h4>Why</h4>
+              <p>I've always liked putting together outfits, but sometimes I feel like I have a closet full of clothes and still have nothing to wear. I also wanted a way to keep track of everything I own and find new ways to style clothes I already have instead of constantly buying more.</p>
+              <p>That's where the idea for Closetful came from! I wanted to create an app where you could upload pictures of your clothes, organize everything into a digital wardrobe, and get outfit recommendations based on your personal style, color combinations, and even the weather outside.</p>
+            </section>
+
+            <section class="case-sec">
+              <h4>How</h4>
+              <p>I'm building Closetful using Python, image processing, and AI to help put outfits together. The first step was creating a digital wardrobe where users can upload and organize their clothing. From there, I added automatic color detection to identify the main colors in each item and connected a weather API to get local weather conditions.</p>
+              <p>The next part is developing the recommendation system. The goal is to use the clothing someone already owns, along with their style preferences, color combinations, and the weather, to generate and rank outfits that actually make sense together.</p>
+            </section>
+
+            <section class="case-sec">
+              <h4>Progress Update</h4>
+              <ul class="timeline">
+                <li class="t-done"><b>Done</b>Built the initial digital wardrobe, color detection, weather integration, and outfit scoring features.</li>
+                <li class="t-now"><b>Now</b>Working on the AI recommendation system and how it selects clothing combinations.</li>
+                <li class="t-next"><b>Next</b>Improving how outfits are generated and ranked to make the recommendations more personalized.</li>
+                <li class="t-goal"><b>Goal</b>Launch a fully functioning app that makes getting dressed easier and helps people get more use out of their closets.</li>
+              </ul>
+            </section>
+          </div>
+
+          <aside class="case-side">
+            <h4>What I've Been Working On</h4>
+            <div class="contrib">
+              <h5>Digital Wardrobe</h5>
+              <ul>
+                <li>Created a system for uploading and organizing clothing photos.</li>
+                <li>Added automatic color detection to identify the main colors of each item.</li>
+              </ul>
+            </div>
+            <div class="contrib">
+              <h5>Outfit Recommendations</h5>
+              <ul>
+                <li>Connected weather data to help recommend outfits based on local conditions.</li>
+                <li>Developed initial outfit scoring based on color combinations, style, and weather.</li>
+                <li>Currently working on using AI to generate better outfit recommendations.</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </details>
+
+      <details class="proj case" data-cat="software">
+        <summary class="case-sum">
+        <div class="case-head">
+          <div class="case-eyebrow"><span>Course Project</span></div>
+          <h3 class="case-title">AI Bomberman Agent</h3>
+          <div class="case-role"><span>Artificial Intelligence for Robotics</span><span class="when">Aug – Oct 2026</span></div>
+          <div class="tags"><span class="tag">A* Search</span><span class="tag">Minimax</span><span class="tag">Python</span><span class="tag">Q-Learning</span><span class="tag">State Machines</span></div>
+        </div>
+        <span class="tog" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="case-grid">
+          <div class="case-main">
+            <section class="case-sec">
+              <h4>Project Overview</h4>
+              <p>Worked with a partner to program AI agents in Python that could play a modified version of Bomberman. The goal was to navigate a map, avoid different types of monsters, and reach the exit without dying. The project was split into two parts, allowing us to apply different AI methods to similar challenges.</p>
+            </section>
+
+            <section class="case-sec ai-cont">
+              <p>Both parts were tested across five scenarios:</p>
+              <ol class="variants"><li><span class="vn">V1</span><div><b>No Monsters</b></div><span class="pips" aria-label="Difficulty 1 of 5"><i class=on></i><i></i><i></i><i></i><i></i></span></li><li><span class="vn">V2</span><div><b>Random Monster</b><span class="vd">Moves Randomly</span></div><span class="pips" aria-label="Difficulty 2 of 5"><i class=on></i><i class=on></i><i></i><i></i><i></i></span></li><li><span class="vn">V3</span><div><b>Self-Preserving Monster</b><span class="vd">Attacks When Close</span></div><span class="pips" aria-label="Difficulty 3 of 5"><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span></li><li><span class="vn">V4</span><div><b>Aggressive Monster</b><span class="vd">Chases When Close</span></div><span class="pips" aria-label="Difficulty 4 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span></li><li><span class="vn">V5</span><div><b>Two Monsters</b><span class="vd">Random and Aggressive</span></div><span class="pips" aria-label="Difficulty 5 of 5"><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i class=on></i></span></li></ol>
+            </section>
+
+            <section class="case-sec ai-cont">
+              <div class="courses">
+                <details class="course nothumb">
+                  <summary>
+                    <span class="c-head"><span class="c-code">Part 1</span><span class="c-name">Search Algorithms</span><span class="c-proj">70–100% success rate</span></span>
+                    <span class="tog" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="c-body">
+                    <h5>Technical Development</h5>
+                    <p>Developed an agent that used A* to find a path to the exit and expectimax and minimax with alpha-beta pruning to avoid monsters. Used a state machine to switch between navigation and avoiding monsters. Since the maps had open paths, bombs were not needed.</p>
+                    <h5>Final Deliverable</h5>
+                    <p>A Python agent that successfully completed all five scenarios without needing bombs.</p>
+                  </div>
+                </details>
+                <details class="course nothumb">
+                  <summary>
+                    <span class="c-head"><span class="c-code">Part 2</span><span class="c-name">Approximate Q-Learning</span><span class="c-proj">80–100% success rate</span></span>
+                    <span class="tog" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="c-body">
+                    <h5>Technical Development</h5>
+                    <p>Developed a second agent that used Approximate Q-Learning to make safer decisions when avoiding monsters. Since walls now blocked paths to the exit, a state machine was used to determine when to place bombs and how to safely escape the explosions.</p>
+                    <h5>Final Deliverable</h5>
+                    <p>A Python agent that successfully used bombs to clear blocked paths and completed all five scenarios.</p>
+                  </div>
+                </details>
+              </div>
+            </section>
+          </div>
+
+          <div class="case-col">
+            <aside class="case-side">
+              <h4>My Contributions</h4>
+              <div class="contrib">
+                <ul>
+                  <li>Implemented A* path planning, expectimax, and minimax with alpha-beta pruning to navigate around walls and avoid different types of monsters.</li>
+                  <li>Developed state machines to control navigation, monster avoidance, bomb placement, and escaping explosions.</li>
+                  <li>Implemented Approximate Q-Learning with weighted rewards, monster movement prediction, and safety checks to help the agent choose safer moves when facing multiple monsters.</li>
+                </ul>
+              </div>
+            </aside>
+            <figure class="c-photo ai-fig"><button type="button" class="zoom" aria-label="Enlarge: RBE 4701 Bomberman AI agent map"><img src="images/bomberman.png" alt="RBE 4701 Bomberman game map used for the AI agent project, with the agent, a monster, a bomb, and walls" style="image-rendering: pixelated"></button></figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="proj case" data-cat="research">
+        <summary class="case-sum">
+        <div class="case-head">
+          <div class="case-eyebrow"><span>Interactive Qualifying Project</span></div>
+          <h3 class="case-title">Enhancing Conservation Efforts in Social Media Despite Cute Bias</h3>
+          <div class="case-role"><span>Research &amp; Data Analysis</span><span class="when">Jan – Mar 2026</span></div>
+          <div class="tags"><span class="tag">Data Analysis</span><span class="tag">Data Visualization</span><span class="tag">Qualtrics</span><span class="tag">Surveys</span><span class="tag">Thematic Coding</span></div>
+        </div>
+        <span class="tog" aria-hidden="true">+</span>
+        </summary>
+
+        <div class="case-grid">
+          <div class="case-main">
+            <section class="case-sec">
+              <figure class="case-fig case-cover"><button type="button" class="zoom" aria-label="Enlarge: Title slide of the final presentation, with a seabird in flight over the ocean"><img src="images/iqp-presentation.jpg" width="1400" height="788" alt="Title slide of the final presentation, with a seabird in flight over the ocean"></button></figure>
+              <h4>Project Overview</h4>
+              <p>For our Interactive Qualifying Project (IQP) at WPI, my team partnered with the New Zealand Department of Conservation (DOC) to study how an animal's appearance influences public conservation priorities. Through surveys, expert interviews, and generational focus groups, we investigated whether people favor traditionally "cute" animals and used our findings to develop recommendations for DOC's conservation messaging.</p>
+            </section>
+
+            <section class="case-sec">
+              <h4>Research &amp; Data Analysis</h4>
+              <p>I analyzed survey responses to compare species ratings, conservation priorities, and differences across generations and between the public and experts. I also used qualitative thematic coding to identify patterns in focus group discussions and expert interviews, comparing three main themes for the public and five for experts.</p>
+              
+            </section>
+
+            <section class="case-sec">
+              <h4>Key Findings &amp; Outcomes</h4>
+              <p>Our research found that appearance influenced first impressions but did not determine conservation priorities.</p>
+              <ul class="findings">
+                <li><b>Public Surveys (280 responses):</b> 30% cited native versus invasive status when ranking species, compared to only 5% who cited appearance. Native and threatened species were consistently prioritized over visually appealing invasive species.</li>
+                <li><b>Generational Focus Groups (6 sessions):</b> Coded 264 phrases across 10 participants: Perceived Characteristics (39%), Ecological Language (38%), and Appearance Language (23%). Gen Z focused more on human-like traits, Gen Y on appearance, and Gen X on ecological importance.</li>
+                <li><b>Expert Research (5 experts):</b> Experts also prioritized native and threatened species, placing greater emphasis on ecological importance, public involvement, and barriers to conservation.</li>
+              </ul>
+            </section>
+          
+          </div>
+
+          <div class="case-col">
+          <aside class="case-side">
+            <h4>My Contributions</h4>
+              <div class="contrib">
+                <ul>
+                  <li>Led the analysis of 280 public survey responses, comparing species ratings, conservation priorities, and differences across generations and conservation experts.</li>
+                  <li>Analyzed focus group discussions and expert interviews using thematic coding to identify patterns in how people described and valued different species.</li>
+                  <li>Coded and counted recurring phrases across three public themes and five expert themes to compare perspectives on conservation.</li>
+                  <li>Created graphs and visualizations to present survey results, generational differences, and qualitative findings.</li>
+                  <li>Wrote research and findings sections and led the visual design and formatting of the final report and strategy materials.</li>
+                </ul>
+              </div>
+            </aside>
+          <section class="case-sec side-deliv">
+            <h4>Final Deliverable</h4>
+            <div class="deliv">
+              <figure class="deliv-cover"><button type="button" class="zoom" aria-label="Enlarge: cover of the strategy packet"><img src="images/iqp-strategy-packet.jpg" width="420" height="575" alt="Cover of the strategy packet, Beyond Cute: A Social Media Strategy for Conservation Action, prepared for the Department of Conservation in March 2026"></button></figure>
+              <div class="deliv-body">
+                <h5>Conservation Strategy Packet</h5>
+                <p>Using our research findings, we developed a strategy packet for DOC with platform-specific social media recommendations and example posts. The packet focused on storytelling, emotional framing, and clear calls to action to help increase awareness and encourage conservation involvement for overlooked species.</p>
+              </div>
+            </div>
+          </section>
+          <a class="btn primary case-link" href="https://digital.wpi.edu/concern/student_works/b5644w86h?locale=en" target="_blank" rel="noopener">Read the paper on Digital WPI ↗</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2 style="margin-bottom:22px">Experience</h2>
+    <div class="edu edu-top">
+      <div>
+        <h3>Worcester Polytechnic Institute</h3>
+        <p>Bachelor of Science in Robotics Engineering</p>
+      </div>
+      <div class="edu-when">Expected May 2027<span>Worcester, MA</span></div>
+      <div class="edu-cw-row"><b>Relevant Coursework</b><span>Object-Oriented Programming</span><span>Embedded Systems</span><span>Control Systems</span><span>AI in Robotics</span></div>
+    </div>
+    <div class="two exp-page">
+      <div>
+        <div class="eyebrow inv-head" style="margin-top:0">Work Experience</div>
+        <div class="index">
+        <details class="proj" open>
+          <summary>
+            <span><span class="pt">Robotics Instructor</span><span class="role-row"><span class="role">iD Tech</span><span class="when">Jun – Aug 2026</span></span><span class="role-sub">Massachusetts Institute of Technology</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+            <span class="tags"><span class="tag">3D Printing</span><span class="tag">Arduino</span><span class="tag">Robotics Education</span></span>
+          </summary>
+          <div class="body"><div>
+            <p class="ri-intro">During my time at iD Tech, I taught two different BattleBots courses, helping students learn about robotics through hands-on projects and competitions.</p>
+            <div class="ri-course">
+              <h5>BattleBots® Camp: 3D Printing and Engineering with Take-Home Robot</h5>
+              <ul>
+                <li>Taught students how to build robots, including wiring electronics and connecting microcontrollers and motor drivers.</li>
+                <li>Taught Arduino IDE, Bluetooth controls, and 3D printing to create custom weapons and personalize their robots.</li>
+                <li>Helped students test, troubleshoot, and improve their robots for BattleBots competitions.</li>
+              </ul>
+            </div>
+            <div class="ri-course">
+              <h5>BattleBots® Camp with VEX Robotics (All Girls Session)</h5>
+              <ul>
+                <li>Taught students how to build and control robots using the VEX V5 system.</li>
+                <li>Helped students design, test, and improve their robots for BattleBots competitions.</li>
+                <li>Led group discussions to build confidence, encourage teamwork, and help students feel more comfortable in STEM.</li>
+              </ul>
+            </div>
+          </div></div>
+        </details>
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Summer Transition Assistant &amp; Coordinator</span><span class="role-row"><span class="role">Office of Academic Advising</span><span class="when">Jun 2025 &amp; Jun 2026</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+            <span class="tags"><span class="tag">Event Logistics</span><span class="tag">Mentorship</span><span class="tag">Team Management</span></span>
+          </summary>
+          <div class="body"><div><ul>
+            <li>Served as a team lead during First-Year Welcome Experience, helping support 1,300+ incoming WPI students.</li>
+            <li>Led a team of 10 Summer Transition Assistants, coordinating schedules, assigning tasks, and managing event logistics.</li>
+            <li>Worked with the Office of Academic Advising to organize events, support students, and handle issues throughout the program.</li>
+          </ul></div></div>
+        </details>
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Senior Community Advisor</span><span class="role-row"><span class="role">Office of Academic Advising</span><span class="when">Jan 2024 – Dec 2025</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+            <span class="tags"><span class="tag">Peer Advising</span><span class="tag">Staff Development</span><span class="tag">Team Supervision</span></span>
+          </summary>
+          <div class="body"><div>
+            <div class="ri-course">
+              <h5>Senior Community Advisor<span class="sub-when">Jan – Dec 2025</span></h5>
+              <ul>
+                <li>Helped oversee and support around 60 Community Advisors.</li>
+                <li>Helped train and mentor Community Advisors, answering questions and supporting them throughout the year.</li>
+                <li>Worked with the Office of Academic Advising to plan community programs and help resolve issues.</li>
+              </ul>
+            </div>
+            <div class="ri-course">
+              <h5>Community Advisor<span class="sub-when">Jan – Dec 2024</span></h5>
+              <ul>
+                <li>Mentored 24 first-year students, helping them adjust to college academically, socially, and personally.</li>
+                <li>Met regularly with students to check in, answer questions, and connect them with campus resources.</li>
+                <li>Organized community events to help students meet each other and feel more connected to WPI.</li>
+              </ul>
+            </div>
+          </div></div>
+        </details>
+        </div>
+        <div class="eyebrow inv-head" style="margin-top:56px">Extracurriculars</div>
+        <div class="index extras-list">
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Student Alumni Society</span><span class="role-row"><span class="role">Campus Traditions &amp; Events</span><span class="when">Aug 2023 – Present</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <div class="body"><div>
+            <ol class="roles">
+              <li class=""><h5>Historian<span class="sub-when">2024</span></h5><ul><li>Celebrated WPI's history and traditions through community events and activities.</li><li>Wrote the Tech Bible for the Class of 2028, a longstanding WPI tradition introducing incoming students to campus life, resources, and traditions.</li></ul></li>
+              <li class=""><h5>Alumni Relations Chair<span class="sub-when">2025</span></h5><ul><li>Organized events to strengthen connections between students and alumni.</li><li>Represented the student perspective on the WPI Alumni Association Board.</li></ul></li>
+              <li class="now"><h5>Executive Chair (President)<span class="sub-when">2026</span></h5><ul><li>Led the Executive Board and oversaw SAS operations, events, and budgets.</li><li>Served as the primary representative of SAS both within and beyond the WPI community, including on the Alumni Association Board.</li></ul></li>
+            </ol>
+          </div></div>
+        </details>
+        <details class="proj">
+          <summary>
+            <span><span class="pt">Chi Omega</span><span class="role-row"><span class="role">Theta Mu</span><span class="when">Sep 2024 – Present</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+          </summary>
+          <div class="body"><div>
+            <ol class="roles">
+              <li class="now"><h5>Facilities Manager<span class="sub-when">2026</span></h5><ul><li>Secured a house for our chapter after years without one by meeting with WPI, advocating for my sisters, and continuing to push for housing.</li><li>Manage our chapter's storage unit, coordinating access, organizing supplies, and completing a major cleanout after years of buildup.</li><li>Work closely with our House Corporation Board, representing current members and advocating for their needs and concerns.</li></ul></li>
+            </ol>
+          </div></div>
+        </details>
+        <div class="proj static">
+          <div class="ps">
+            <span><span class="pt">Omicron Delta Kappa</span><span class="role-row"><span class="role">Leadership Honor Society</span><span class="when">2025 – Present</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+          </div>
+        </div>
+        <div class="proj static">
+          <div class="ps">
+            <span><span class="pt">Student Philanthropy Ambassador</span><span class="role-row"><span class="role">University Advancement</span><span class="when">2024 – Present</span></span><span class="role-sub">Worcester Polytechnic Institute</span></span>
+            <span class="tog" aria-hidden="true">+</span>
+          </div>
+        </div>
+        <div class="proj static">
+          <div class="ps">
+            <span><span class="pt">Society of Women Engineers</span><span class="role-row"><span class="role">Worcester Polytechnic Institute</span><span class="when">2023 – Present</span></span></span>
+            <span class="tog" aria-hidden="true">+</span>
+          </div>
+        </div>
+        <div class="proj static">
+          <div class="ps">
+            <span><span class="pt">Women in Robotics Engineering</span><span class="role-row"><span class="role">Worcester Polytechnic Institute</span><span class="when">2023 – Present</span></span></span>
+            <span class="tog" aria-hidden="true">+</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="exp-side">
+        <div class="eyebrow" style="margin-top:0">Technical Skills</div>
+        <dl class="skills" style="margin:12px 0 0">
+          <div><dt>Robotics &amp; Controls</dt><dd>Kinematics, Proportional Control, Sensor Fusion, Actuator Selection, Power Transmission</dd></div>
+          <div><dt>Embedded Systems</dt><dd>MSP430, Microcontrollers, IR/Ultrasonic/IMU Sensor Integration, Hardware–Software Integration</dd></div>
+          <div><dt>Programming &amp; Languages</dt><dd>C/C++, Python, MATLAB, Java</dd></div>
+          <div><dt>Tools &amp; Software</dt><dd>ROS 2, Linux, Git, GitHub, VS Code, Simulink, SolidWorks, Onshape, ANSYS</dd></div>
+        </dl>
+        <div class="eyebrow" style="margin-top:56px">Soft Skills</div>
+        <dl class="skills" style="margin:12px 0 0">
+          <div><dt>Leadership &amp; Teamwork</dt><dd>Team Coordination, Collaboration, Mentorship, Communication</dd></div>
+          <div><dt>Project Management</dt><dd>Time Management, Problem Solving, Initiative, Organization</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+ </div>
+
+
+  <footer><span>© 2026 Sydney Miller</span><span>Worcester, MA</span></footer>
+</main>
+
+<script>
+// filters
+const btns = document.querySelectorAll('.filters button');
+btns.forEach(b => b.addEventListener('click', () => {
+  btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('#projects .proj').forEach(p => {
+    p.hidden = f !== 'all' && !p.dataset.cat.split(' ').includes(f);
+  });
+}));
+
+// copy email (hero and contact page)
+document.querySelectorAll('.addr .copy').forEach(btn => btn.addEventListener('click', () => {
+  const code = btn.previousElementSibling, t = code.textContent;
+  const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy', 1600); };
+  const selectText = () => { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+  try { navigator.clipboard.writeText(t).then(done, selectText); } catch { selectText(); }
+}));
+
+
+// pages: home and one page per home section
+const PAGES = ['projects', 'experience'];
+const homeSpots = {};
+PAGES.forEach(id => { const sec = document.getElementById(id), mark = document.createComment(id); sec.parentNode.insertBefore(mark, sec); homeSpots[id] = mark; });
+function route() {
+  const h = location.hash.slice(1), isLab = false, page = PAGES.includes(h) ? h : null;
+  const pageView = document.getElementById('view-page');
+  // put every section back on the home page, then pull out the one being viewed
+  PAGES.forEach(id => { const sec = document.getElementById(id), mark = homeSpots[id]; if (sec.parentNode !== mark.parentNode) mark.parentNode.insertBefore(sec, mark.nextSibling); });
+  if (page) pageView.appendChild(document.getElementById(page));
+  document.getElementById('view-home').hidden = isLab || !!page;
+  pageView.hidden = !page;
+  document.querySelectorAll('nav ul a').forEach(a => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + h && (isLab || !!page)));
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+
+
+// click a chart to see it full size
+(() => {
+  const lb = document.getElementById('lightbox'), img = document.getElementById('lb-img');
+  const close = () => { lb.hidden = true; img.removeAttribute('src'); };
+  document.addEventListener('click', e => {
+    const z = e.target.closest('.zoom');
+    if (z) { const src = z.querySelector('img'); img.src = src.src; img.alt = src.alt; lb.hidden = false; document.getElementById('lb-close').focus(); return; }
+    if (!lb.hidden && (e.target === lb || e.target.id === 'lb-close')) close();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+})();
+</script>
+
+<script>
+(() => {
+  const tools = document.getElementById('rbe-tools');
+  if (!tools) return;
+  const list = tools.closest('.case').querySelector('.courses');
+  function align() {
+    tools.style.marginTop = '';
+    if (!list.offsetParent || getComputedStyle(tools.closest('.case-grid')).gridTemplateColumns.split(' ').length < 2) return;
+    // bottom of the course list as if every course were closed
+    const courses = [...list.querySelectorAll(':scope > .course')];
+    let bottom = courses[courses.length - 1].getBoundingClientRect().bottom;
+    courses.forEach(c => { if (c.open) bottom -= c.offsetHeight - c.querySelector('summary').offsetHeight - 1; });
+    const prev = tools.previousElementSibling.getBoundingClientRect().bottom;
+    const gap = bottom - prev - tools.offsetHeight;
+    if (gap > 14) tools.style.marginTop = gap + 'px';
+  }
+  const run = () => requestAnimationFrame(align);
+  addEventListener('resize', run); addEventListener('hashchange', () => setTimeout(run, 50));
+  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('case')) run(); }, true);
+  if (document.fonts) document.fonts.ready.then(run);
+  run();
+})();
+</script>
+<script>
+(() => {
+  const fig = document.querySelector('.ai-fig');
+  if (!fig) return;
+  const img = fig.querySelector('img'), list = fig.closest('.case').querySelector('.courses');
+  function fit() {
+    img.classList.remove('fit'); img.style.height = '';
+    if (!list.offsetParent || getComputedStyle(fig.closest('.case-grid')).gridTemplateColumns.split(' ').length < 2) return;
+    const courses = [...list.querySelectorAll(':scope > .course')];
+    let bottom = courses[courses.length - 1].getBoundingClientRect().bottom;
+    courses.forEach(c => { if (c.open) bottom -= c.offsetHeight - c.querySelector('summary').offsetHeight - 1; });
+    const top = img.getBoundingClientRect().top, natural = img.getBoundingClientRect().height;
+    const h = bottom - top - 2;
+    if (h >= 140 && Math.abs(h - natural) > 1) { img.classList.add('fit'); img.style.height = h + 'px'; }
+  }
+  const run = () => requestAnimationFrame(fit);
+  addEventListener('resize', run); addEventListener('hashchange', () => setTimeout(run, 50));
+  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('case')) run(); }, true);
+  if (document.fonts) document.fonts.ready.then(run);
+  run();
+})();
+
+// line the hero's email and buttons up with the centre of the About Me photo
+(() => {
+  const addr = document.querySelector('.hero-addr'), cta = document.querySelector('.hero .cta'), photo = document.querySelector('.about-photo');
+  if (!addr || !cta || !photo) return;
+  function place() {
+    addr.style.marginLeft = cta.style.marginLeft = '';
+    if (!matchMedia('(min-width: 700px)').matches) return;
+    const p = photo.getBoundingClientRect(), c = cta.getBoundingClientRect();
+    if (!p.width || p.left < c.left - 400) return;
+    const shift = Math.max(0, Math.round(p.left + p.width / 2 - (c.left + c.width / 2)));
+    const room = cta.parentElement.getBoundingClientRect().right - c.right;
+    addr.style.marginLeft = cta.style.marginLeft = Math.min(shift, room) + 'px';
+  }
+  addEventListener('resize', place); if (document.fonts) document.fonts.ready.then(place); setTimeout(place, 0); addEventListener('hashchange', () => setTimeout(place, 30));
+})();
+</script>
+
+
+</body>
+</html>
