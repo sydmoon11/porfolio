@@ -57,9 +57,10 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--paper); color: var(--ink);
   font: 400 1rem/1.6 var(--body);
-  padding-inline: 20px; padding-block: 0;
+  padding-inline: var(--gutter); padding-block: 0;
 }
-.wrap { max-width: 1040px; margin-inline: auto; }
+:root { --gutter: clamp(20px, 5vw, 80px); }
+.wrap { max-width: 1280px; margin-inline: auto; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
@@ -67,7 +68,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 nav {
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
   background: var(--paper); border-bottom: 1px solid var(--line);
-  margin-inline: -20px; padding: 14px 20px;
+  margin-inline: calc(-1 * var(--gutter)); padding: 14px var(--gutter);
 }
 nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .mark { font: 800 1rem/1 var(--display); font-stretch: 112%; letter-spacing: .01em; text-decoration: none; }
@@ -85,7 +86,7 @@ h1 {
   letter-spacing: -.01em; margin: 18px 0 22px; text-transform: uppercase; text-wrap: balance;
 }
 h1 em { font-style: normal; font-stretch: 125%; font-weight: 400; display: block; font-size: .5em; letter-spacing: .02em; margin-top: 10px; color: var(--muted); }
-.lede { max-width: 34ch; font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.4; font-weight: 500; color: var(--ink); margin: 0 0 28px; text-wrap: balance; }
+.lede { max-width: 42ch; font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.4; font-weight: 500; color: var(--ink); margin: 0 0 28px; text-wrap: balance; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid var(--ink); text-decoration: none; font-weight: 600; font-size: .94rem; }
 .btn.primary { background: var(--ink); color: var(--paper); }
@@ -161,7 +162,7 @@ h2 { font: 900 clamp(2rem, 5vw, 3rem)/1 var(--display); font-stretch: 72%; text-
 /* about + experience */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .two > * { min-width: 0; }
-.about p { max-width: 60ch; margin: 0 0 14px; }
+.about p { max-width: 70ch; margin: 0 0 14px; }
 .skills { display: grid; gap: 14px; margin-top: 22px; }
 .skills div { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .skills dt { font: 500 .74rem/1.5 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
